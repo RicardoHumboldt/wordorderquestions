@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Order in Questions — English Grammar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+<style>
+/* ===========================
+   ROOT & RESET
+=========================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg2: #F7F9FF;
+  --bg3: #EEF2FF;
+  --ink: #0F172A;
+  --ink2: #475569;
+  --ink3: #94A3B8;
+
+  --a: #2563EB;       /* blue — Yes/No */
+  --a-light: #DBEAFE;
+  --a-mid: #93C5FD;
+
+  --b: #7C3AED;       /* violet — WH subject */
+  --b-light: #EDE9FE;
+  --b-mid: #C4B5FD;
+
+  --c: #DB2777;       /* pink — WH object */
+  --c-light: #FCE7F3;
+  --c-mid: #F9A8D4;
+
+  --d: #059669;       /* green — correct */
+  --d-light: #D1FAE5;
+  --d-mid: #6EE7B7;
+
+  --e: #DC2626;       /* red — wrong */
+  --e-light: #FEE2E2;
+
+  --f: #D97706;       /* amber — highlight */
+  --f-light: #FEF3C7;
+
+  --rad: 16px;
+  --rad-lg: 24px;
+  --shadow: 0 2px 16px rgba(15,23,42,.07);
+  --shadow-md: 0 4px 24px rgba(15,23,42,.10);
+  --shadow-lg: 0 8px 40px rgba(15,23,42,.14);
+
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+  background: linear-gradient(160deg, #EEF2FF 0%, #F0FDF4 55%, #FFF7ED 100%);
+  padding: 64px 24px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .45;
+  pointer-events: none;
+}
+.orb1 { width: 340px; height: 340px; background: #BFDBFE; top: -120px; left: -80px; animation: orbFloat 8s ease-in-out infinite; }
+.orb2 { width: 260px; height: 260px; background: #DDD6FE; top: -60px; right: -60px; animation: orbFloat 10s ease-in-out infinite reverse; }
+.orb3 { width: 200px; height: 200px; background: #FDE68A; bottom: -80px; right: 20%; animation: orbFloat 12s ease-in-out infinite 2s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff;
+  border: 2px solid var(--a-mid);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: .78rem; font-weight: 700;
+  color: var(--a);
+  letter-spacing: .6px; text-transform: uppercase;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  animation: chipIn .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes chipIn { from { opacity:0; transform:translateY(-16px) scale(.9); } to { opacity:1; transform:none; } }
+
+.hero h1 {
+  font-family: 'Righteous', cursive;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.05;
+  color: var(--ink);
+  animation: heroIn .7s cubic-bezier(.34,1.56,.64,1) .1s both;
+}
+.hero h1 .accent { color: var(--a); }
+.hero h1 .accent2 { color: var(--b); }
+
+.hero-sub {
+  font-size: 1.05rem; color: var(--ink2);
+  max-width: 540px; margin: 14px auto 0;
+  animation: heroIn .7s ease .2s both;
+  font-weight: 500;
+}
+
+@keyframes heroIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
+.hero-pills {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+  margin-top: 28px;
+  animation: heroIn .7s ease .3s both;
+}
+.hero-pill {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: .88rem; font-weight: 700;
+  box-shadow: var(--shadow-md);
+  border: 2px solid transparent;
+  transition: var(--transition);
+  cursor: default;
+}
+.hp-blue { border-color: var(--a-mid); color: var(--a); }
+.hp-violet { border-color: var(--b-mid); color: var(--b); }
+.hp-pink { border-color: var(--c-mid); color: var(--c); }
+
+/* ===========================
+   STICKY NAV
+=========================== */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid #E2E8F0;
+  display: flex; overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: 0 2px 12px rgba(15,23,42,.06);
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+
+.snav-item {
+  padding: 14px 20px;
+  font-size: .82rem; font-weight: 700;
+  color: var(--ink3);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: var(--transition);
+  letter-spacing: .3px;
+}
+.snav-item:hover { color: var(--a); background: var(--bg3); }
+.snav-item.active { color: var(--a); border-bottom-color: var(--a); background: var(--a-light); }
+
+/* ===========================
+   SECTIONS
+=========================== */
+.section { display: none; }
+.section.active { display: block; animation: secIn .38s ease; }
+@keyframes secIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+.wrap { max-width: 940px; margin: 0 auto; padding: 44px 22px; }
+
+.sec-head { margin-bottom: 32px; }
+.sec-head h2 {
+  font-family: 'Righteous', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--ink); line-height: 1.15;
+}
+.sec-head p { color: var(--ink2); font-size: .97rem; margin-top: 6px; font-weight: 500; }
+
+/* ===========================
+   FORMULA BLOCKS
+=========================== */
+.formula-block {
+  border-radius: var(--rad-lg);
+  padding: 28px 30px;
+  margin-bottom: 26px;
+  border: 2px solid;
+  position: relative;
+  overflow: hidden;
+}
+.formula-block::before {
+  content: attr(data-num);
+  position: absolute; right: 20px; top: 10px;
+  font-family: 'Righteous', cursive;
+  font-size: 5rem; font-weight: 900;
+  opacity: .06; line-height: 1;
+  pointer-events: none;
+}
+.formula-block.blue { background: var(--a-light); border-color: var(--a-mid); }
+.formula-block.violet { background: var(--b-light); border-color: var(--b-mid); }
+.formula-block.pink { background: var(--c-light); border-color: var(--c-mid); }
+
+.formula-label {
+  font-size: .72rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.formula-label span { padding: 3px 12px; border-radius: 999px; }
+.lbl-blue span { background: var(--a); color: #fff; }
+.lbl-violet span { background: var(--b); color: #fff; }
+.lbl-pink span { background: var(--c); color: #fff; }
+
+.formula-row {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+
+.fword {
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-weight: 700; font-size: .95rem;
+  border: 2px solid;
+  animation: popIn .35s cubic-bezier(.34,1.56,.64,1) both;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+}
+.fword:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+@keyframes popIn { from { opacity:0; transform:scale(.7); } 80% { transform:scale(1.07); } to { opacity:1; transform:scale(1); } }
+
+/* Staggered delays */
+.fword:nth-child(1) { animation-delay:.05s; }
+.fword:nth-child(2) { animation-delay:.1s; }
+.fword:nth-child(3) { animation-delay:.15s; }
+.fword:nth-child(4) { animation-delay:.2s; }
+.fword:nth-child(5) { animation-delay:.25s; }
+.fword:nth-child(6) { animation-delay:.3s; }
+.fword:nth-child(7) { animation-delay:.35s; }
+
+.fw-aux { background: #DBEAFE; border-color: #93C5FD; color: var(--a); }
+.fw-sub { background: #EDE9FE; border-color: var(--b-mid); color: var(--b); }
+.fw-verb { background: #D1FAE5; border-color: var(--d-mid); color: var(--d); }
+.fw-obj { background: #FEF3C7; border-color: #FCD34D; color: var(--f); }
+.fw-wh { background: #FCE7F3; border-color: var(--c-mid); color: var(--c); }
+.fw-rest { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+.fw-be { background: #FFF7ED; border-color: #FCD34D; color: #B45309; }
+.fw-plus { background: transparent; border-color: transparent; color: var(--ink3); font-size: 1.2rem; }
+
+.formula-examples { margin-top: 6px; }
+.fex {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: .92rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid;
+  transition: transform var(--transition);
+}
+.fex:hover { transform: translateX(4px); }
+.fex.blue { border-left-color: var(--a); }
+.fex.violet { border-left-color: var(--b); }
+.fex.pink { border-left-color: var(--c); }
+
+.fex-emoji { font-size: 1.3rem; flex-shrink: 0; }
+.fex-text { line-height: 1.5; }
+.fex-text strong { color: var(--b); }
+.fex-text em { font-style: normal; color: var(--a); font-weight: 700; }
+.fex-answer { margin-top: 4px; font-size: .82rem; color: var(--ink2); }
+.fex-answer b { color: var(--d); }
+
+/* ===========================
+   COMPARISON TABLE
+=========================== */
+.compare-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  border-radius: var(--rad-lg); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 30px;
+}
+.compare-table th {
+  padding: 14px 18px;
+  font-size: .82rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  text-align: left;
+}
+.compare-table th:nth-child(1) { background: var(--a); color: #fff; }
+.compare-table th:nth-child(2) { background: var(--b); color: #fff; }
+.compare-table th:nth-child(3) { background: var(--c); color: #fff; }
+
+.compare-table td {
+  padding: 13px 18px; font-size: .9rem; font-weight: 500;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: top;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td:nth-child(1) { background: #F0F7FF; color: var(--ink); }
+.compare-table td:nth-child(2) { background: #F5F3FF; color: var(--ink); }
+.compare-table td:nth-child(3) { background: #FFF0F6; color: var(--ink); }
+.compare-table td b { color: var(--c); }
+.compare-table td i { font-style: normal; font-weight: 700; }
+
+/* ===========================
+   WH WORDS GRID
+=========================== */
+.wh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.wh-card {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 18px 16px;
+  border: 2px solid var(--bg3);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.wh-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(37,99,235,.06));
+  pointer-events: none;
+}
+.wh-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--a-mid); }
+.wh-card .wh-word {
+  font-family: 'Righteous', cursive;
+  font-size: 1.5rem; color: var(--a);
+  margin-bottom: 4px;
+}
+.wh-card .wh-use { font-size: .78rem; font-weight: 700; color: var(--ink2); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.wh-card .wh-ex { font-size: .82rem; color: var(--ink2); line-height: 1.4; font-style: italic; }
+.wh-card .wh-emoji { font-size: 1.8rem; margin-bottom: 6px; }
+
+/* ===========================
+   CARD DECK (examples section)
+=========================== */
+.deck-filter {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.df-btn {
+  padding: 7px 18px;
+  border-radius: 999px; border: 2px solid #E2E8F0;
+  background: #fff; font-family: 'Poppins', sans-serif;
+  font-weight: 700; font-size: .82rem; cursor: pointer;
+  transition: var(--transition); color: var(--ink2);
+}
+.df-btn:hover { border-color: var(--a); color: var(--a); }
+.df-btn.on { background: var(--a); border-color: var(--a); color: #fff; }
+
+.ex-deck { display: flex; flex-direction: column; gap: 12px; }
+
+.ex-item {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border: 2px solid #EEF2FF;
+  display: flex; gap: 14px; align-items: flex-start;
+  animation: fadeUp .3s ease both;
+  transition: transform var(--transition);
+}
+.ex-item:hover { transform: translateX(6px); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+.ex-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.icon-blue { background: var(--a-light); }
+.icon-violet { background: var(--b-light); }
+.icon-pink { background: var(--c-light); }
+
+.ex-body { flex: 1; }
+.ex-tag { font-size: .7rem; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 5px; }
+.ex-tag.t-blue { color: var(--a); }
+.ex-tag.t-violet { color: var(--b); }
+.ex-tag.t-pink { color: var(--c); }
+.ex-q { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.ex-q .hl-wh { color: var(--c); font-weight: 800; }
+.ex-q .hl-aux { color: var(--a); font-weight: 800; }
+.ex-ans { font-size: .85rem; color: var(--ink2); }
+.ex-ans b { color: var(--d); }
+
+/* ===========================
+   ANIMATED FORMULA DEMO
+=========================== */
+.demo-box {
+  background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%);
+  border-radius: var(--rad-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 2px solid #C7D2FE;
+}
+.demo-title { font-weight: 800; font-size: 1rem; color: var(--b); margin-bottom: 18px; }
+.demo-sentence {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+  align-items: center;
+}
+.d-chip {
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-weight: 700; font-size: .95rem;
+  border: 2px solid;
+  position: relative;
+  transition: all .3s;
+}
+.d-chip .d-label {
+  position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+  font-size: .65rem; font-weight: 800; white-space: nowrap;
+  color: var(--ink3); text-transform: uppercase; letter-spacing: .4px;
+}
+.demo-sentence-wrap { padding-bottom: 28px; margin-bottom: 6px; }
+
+/* ===========================
+   INTERACTIVE BUILDER
+=========================== */
+.builder {
+  background: var(--bg2);
+  border-radius: var(--rad-lg);
+  padding: 26px;
+  margin-bottom: 28px;
+  border: 2px solid #E2E8F0;
+}
+.builder-title { font-weight: 800; font-size: 1rem; margin-bottom: 16px; color: var(--ink); }
+.word-pool {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+}
+.wp-word {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: #fff; border: 2px solid #CBD5E1;
+  font-weight: 700; font-size: .9rem; cursor: pointer;
+  transition: var(--transition); user-select: none;
+}
+.wp-word:hover:not(.used) { background: var(--a-light); border-color: var(--a-mid); transform: translateY(-2px); }
+.wp-word.used { opacity: .3; pointer-events: none; }
+.answer-zone {
+  min-height: 54px;
+  border: 2.5px dashed #C7D2FE;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: #fff; margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.answer-zone.has-content { border-color: var(--a-mid); border-style: solid; }
+.az-ph { color: var(--ink3); font-size: .88rem; }
+.az-word {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--b-light); border: 2px solid var(--b-mid);
+  font-weight: 700; font-size: .88rem; cursor: pointer;
+  transition: var(--transition);
+}
+.az-word:hover { background: #FFE4E6; border-color: #FDA4AF; }
+.builder-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn {
+  padding: 10px 26px;
+  border-radius: 12px; border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700; font-size: .9rem;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-a { background: var(--a); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.3); }
+.btn-a:hover { background: #1D4ED8; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,.4); }
+.btn-b { background: var(--b); color: #fff; box-shadow: 0 4px 14px rgba(124,58,237,.25); }
+.btn-b:hover { background: #6D28D9; transform: translateY(-2px); }
+.btn-out { background: #fff; border: 2px solid #CBD5E1; color: var(--ink2); }
+.btn-out:hover { background: var(--bg2); border-color: var(--a); color: var(--a); }
+.btn-g { background: var(--d); color: #fff; box-shadow: 0 4px 14px rgba(5,150,105,.25); }
+.btn-g:hover { background: #047857; transform: translateY(-2px); }
+
+/* ===========================
+   FEEDBACK
+=========================== */
+.feedback-box {
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700; font-size: .92rem;
+  margin-top: 12px; display: none;
+  animation: popIn .3s ease;
+}
+.fb-ok { background: var(--d-light); color: #065F46; border: 2px solid var(--d-mid); display: block; }
+.fb-no { background: var(--e-light); color: #7F1D1D; border: 2px solid #FCA5A5; display: block; }
+
+/* ===========================
+   QUIZ SECTION
+=========================== */
+.quiz-header {
+  background: linear-gradient(135deg, var(--a-light), var(--b-light));
+  border-radius: var(--rad-lg);
+  padding: 20px 26px;
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 24px;
+  border: 2px solid #C7D2FE;
+  flex-wrap: wrap;
+}
+.quiz-score { text-align: center; }
+.qs-num {
+  font-family: 'Righteous', cursive;
+  font-size: 2.4rem; color: var(--a); line-height: 1;
+}
+.qs-lbl { font-size: .75rem; color: var(--ink3); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.quiz-prog-wrap { flex: 1; }
+.qpw-label { font-size: .82rem; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+.qpw-bar { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.qpw-fill { height: 100%; background: linear-gradient(90deg, var(--a), var(--b)); border-radius: 999px; transition: width .5s ease; }
+
+.quiz-card {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 24px;
+  border: 2px solid #EEF2FF;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.qcard-num { font-size: .75rem; font-weight: 800; color: var(--ink3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.qcard-q {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; line-height: 1.5;
+}
+.qcard-q .blank {
+  display: inline-block;
+  border-bottom: 3px solid var(--a);
+  min-width: 90px; padding: 0 6px;
+  text-align: center; color: var(--a);
+}
+.opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.opt {
+  padding: 11px 16px;
+  border-radius: 12px; border: 2px solid #E2E8F0;
+  background: #F8FAFF;
+  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .9rem;
+  cursor: pointer; transition: var(--transition); text-align: left;
+}
+.opt:hover:not(:disabled) { background: var(--a-light); border-color: var(--a-mid); transform: translateY(-1px); }
+.opt.correct { background: var(--d-light); border-color: var(--d-mid); color: #065F46; animation: bumpUp .35s ease; }
+.opt.wrong { background: var(--e-light); border-color: #FCA5A5; color: #7F1D1D; animation: shakeX .35s ease; }
+.opt:disabled { cursor: default; }
+
+@keyframes bumpUp { 0%,100%{transform:scale(1);}50%{transform:scale(1.04);} }
+@keyframes shakeX { 0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);} }
+
+/* ===========================
+   FILL IN BLANKS
+=========================== */
+.fill-item {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 18px 22px;
+  border: 2px solid #EEF2FF;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  font-size: .97rem; font-weight: 600;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.fi-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--a); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 800; flex-shrink: 0;
+}
+.fi-input {
+  border: 2px solid #CBD5E1; border-radius: 10px;
+  padding: 6px 14px; font-family: 'Poppins', sans-serif;
+  font-weight: 700; font-size: .9rem;
+  outline: none; width: 140px; background: var(--bg2);
+  transition: border-color .2s;
+}
+.fi-input:focus { border-color: var(--a); background: var(--a-light); }
+.fi-input.ok { border-color: var(--d); background: var(--d-light); color: #065F46; }
+.fi-input.bad { border-color: var(--e); background: var(--e-light); color: #7F1D1D; }
+.fi-hint { font-size: .78rem; color: var(--ink3); font-style: italic; }
+
+/* ===========================
+   REORDER
+=========================== */
+.ro-set {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 20px;
+  border: 2px solid #EEF2FF;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.ro-label { font-size: .78rem; font-weight: 800; color: var(--ink3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+.ro-words { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ro-word {
+  padding: 8px 16px; border-radius: 10px;
+  background: var(--bg2); border: 2px solid #CBD5E1;
+  font-weight: 700; font-size: .9rem;
+  cursor: grab; user-select: none;
+  transition: var(--transition);
+}
+.ro-word:hover { background: var(--a-light); border-color: var(--a-mid); }
+.ro-word.dragging { opacity: .35; }
+.ro-word.drag-over { border-color: var(--b); background: var(--b-light); }
+
+/* ===========================
+   MATCH GAME
+=========================== */
+.match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.match-side { display: flex; flex-direction: column; gap: 10px; }
+.match-col-label { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--ink3); margin-bottom: 4px; }
+.mc-item {
+  padding: 12px 16px; border-radius: 12px;
+  border: 2px solid; font-weight: 700; font-size: .88rem;
+  cursor: pointer; transition: var(--transition); text-align: center;
+}
+.mc-left { background: var(--a-light); border-color: var(--a-mid); color: var(--a); }
+.mc-right { background: var(--b-light); border-color: var(--b-mid); color: var(--b); }
+.mc-item.sel { transform: scale(1.05); box-shadow: var(--shadow-md); }
+.mc-item.matched { opacity: .55; pointer-events: none; background: var(--d-light) !important; border-color: var(--d-mid) !important; color: var(--d) !important; }
+.mc-item.mis { animation: shakeX .35s ease; background: var(--e-light) !important; border-color: #FCA5A5 !important; }
+
+/* ===========================
+   TRUE / FALSE
+=========================== */
+.tf-item {
+  background: #fff;
+  border-radius: var(--rad);
+  padding: 18px 22px;
+  border: 2px solid #EEF2FF;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.tf-stmt { font-weight: 700; font-size: .97rem; margin-bottom: 12px; line-height: 1.5; }
+.tf-btns { display: flex; gap: 10px; }
+.tf-t { padding: 8px 24px; border-radius: 10px; border: 2px solid var(--d-mid); background: var(--d-light); color: #065F46; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: .85rem; cursor: pointer; transition: var(--transition); }
+.tf-f { padding: 8px 24px; border-radius: 10px; border: 2px solid #FCA5A5; background: var(--e-light); color: #7F1D1D; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: .85rem; cursor: pointer; transition: var(--transition); }
+.tf-t:hover { background: #A7F3D0; } .tf-f:hover { background: #FECDD3; }
+.tf-t.off, .tf-f.off { pointer-events: none; opacity: .6; }
+.tf-exp {
+  margin-top: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: .86rem; font-weight: 600; display: none;
+}
+.tf-exp.show-ok { display: block; background: var(--d-light); color: #065F46; border: 2px solid var(--d-mid); }
+.tf-exp.show-no { display: block; background: var(--e-light); color: #7F1D1D; border: 2px solid #FCA5A5; }
+
+/* ===========================
+   CONFETTI
+=========================== */
+.cf { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+.cf-p {
+  position: absolute; width: 9px; height: 9px; border-radius: 2px;
+  animation: cfFall 2s ease forwards;
+}
+@keyframes cfFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(800deg); opacity: 0; }
+}
+
+/* ===========================
+   SCORE COMPLETE BANNER
+=========================== */
+.complete-banner {
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-radius: var(--rad-lg);
+  padding: 24px 28px;
+  color: #fff; text-align: center;
+  margin-top: 16px; display: none;
+  animation: popIn .5s ease;
+}
+.complete-banner h3 { font-family: 'Righteous', cursive; font-size: 1.6rem; margin-bottom: 6px; }
+.complete-banner p { font-size: .92rem; opacity: .9; }
+
+/* ===========================
+   NOTES / TIP BOXES
+=========================== */
+.tip-box {
+  background: var(--f-light);
+  border-radius: var(--rad);
+  padding: 16px 20px;
+  border: 2px solid #FDE68A;
+  margin: 20px 0;
+  font-size: .9rem; font-weight: 600; color: #92400E;
+}
+.tip-box::before { content: "💡 "; }
+
+.warn-box {
+  background: #FFF1F2;
+  border-radius: var(--rad);
+  padding: 16px 20px;
+  border: 2px solid #FCA5A5;
+  margin: 16px 0;
+  font-size: .9rem; font-weight: 600; color: #9B1C1C;
+}
+.warn-box::before { content: "⚠️ "; }
+
+/* ===========================
+   PROGRESS STEP BAR
+=========================== */
+.steps-bar {
+  display: flex; gap: 0; margin-bottom: 32px;
+  background: var(--bg2); border-radius: var(--rad); overflow: hidden;
+  border: 2px solid #E2E8F0;
+}
+.step-item {
+  flex: 1; padding: 12px 8px; text-align: center;
+  font-size: .78rem; font-weight: 800; color: var(--ink3);
+  border-right: 1px solid #E2E8F0; cursor: pointer;
+  transition: var(--transition);
+  line-height: 1.3;
+}
+.step-item:last-child { border-right: none; }
+.step-item:hover { background: var(--a-light); color: var(--a); }
+.step-item.done { background: var(--d-light); color: var(--d); }
+.step-item .step-icon { font-size: 1.1rem; display: block; margin-bottom: 2px; }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 640px) {
+  .opts-grid, .match-cols { grid-template-columns: 1fr; }
+  .wh-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-table th, .compare-table td { padding: 10px 12px; font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+<div class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-chip">❓ English Grammar</div>
+  <h1>Word Order in<br><span class="accent">Questions</span></h1>
+  <p class="hero-sub">Master Yes/No questions, WH- questions, and every word order rule — with interactive examples and exercises!</p>
+
+  <div class="hero-pills">
+    <div class="hero-pill hp-blue">🔵 Yes / No Questions</div>
+    <div class="hero-pill hp-violet">🟣 WH- Subject Questions</div>
+    <div class="hero-pill hp-pink">🩷 WH- Object Questions</div>
+  </div>
+</div>
+
+<!-- =========================================================
+     STICKY NAV
+========================================================= -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="snav-item active" onclick="goSec('overview',this)">🗺️ Overview</div>
+  <div class="snav-item" onclick="goSec('whwords',this)">❓ WH Words</div>
+  <div class="snav-item" onclick="goSec('formulas',this)">📐 Formulas</div>
+  <div class="snav-item" onclick="goSec('examples',this)">💬 Examples</div>
+  <div class="snav-item" onclick="goSec('builder',this)">🔨 Builder</div>
+  <div class="snav-item" onclick="goSec('quiz',this)">🎯 Quiz</div>
+  <div class="snav-item" onclick="goSec('fill',this)">✏️ Fill Blanks</div>
+  <div class="snav-item" onclick="goSec('reorder',this)">🔀 Reorder</div>
+  <div class="snav-item" onclick="goSec('match',this)">🔗 Match</div>
+  <div class="snav-item" onclick="goSec('tf',this)">✅ True/False</div>
+</nav>
+
+<!-- =========================================================
+     OVERVIEW
+========================================================= -->
+<div id="overview" class="section active">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🗺️ The Big Picture</h2>
+    <p>Questions in English have a very specific word order — different from statements. Let's see the 3 main types!</p>
+  </div>
+
+  <div class="steps-bar">
+    <div class="step-item" onclick="goSec('formulas', document.querySelector('[onclick*=formulas]'))">
+      <span class="step-icon">🔵</span>Yes/No Q
+    </div>
+    <div class="step-item" onclick="goSec('formulas', document.querySelector('[onclick*=formulas]'))">
+      <span class="step-icon">🟣</span>WH Subject Q
+    </div>
+    <div class="step-item" onclick="goSec('formulas', document.querySelector('[onclick*=formulas]'))">
+      <span class="step-icon">🩷</span>WH Object Q
+    </div>
+    <div class="step-item" onclick="goSec('quiz', document.querySelector('[onclick*=quiz]'))">
+      <span class="step-icon">🎯</span>Quiz
+    </div>
+    <div class="step-item" onclick="goSec('fill', document.querySelector('[onclick*=fill]'))">
+      <span class="step-icon">✏️</span>Fill In
+    </div>
+    <div class="step-item" onclick="goSec('reorder', document.querySelector('[onclick*=reorder]'))">
+      <span class="step-icon">🔀</span>Reorder
+    </div>
+  </div>
+
+  <!-- STATEMENT vs QUESTION comparison -->
+  <div class="sec-head" style="margin-bottom:16px;">
+    <h2 style="font-size:1.4rem;">⚖️ Statement vs. Question — Spot the Difference!</h2>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>📋 Statement</th>
+        <th>🔵 Yes/No Question</th>
+        <th>🩷 WH- Question</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><i>She is happy.</i></td>
+        <td><i><b>Is</b> she happy?</i></td>
+        <td><i><b>Why</b> is she happy?</i></td>
+      </tr>
+      <tr>
+        <td><i>They play football.</i></td>
+        <td><i><b>Do</b> they play football?</i></td>
+        <td><i><b>What</b> do they play?</i></td>
+      </tr>
+      <tr>
+        <td><i>He can swim.</i></td>
+        <td><i><b>Can</b> he swim?</i></td>
+        <td><i><b>Where</b> can he swim?</i></td>
+      </tr>
+      <tr>
+        <td><i>Maria made a cake.</i></td>
+        <td><i><b>Did</b> Maria make a cake?</i></td>
+        <td><i><b>Who</b> made a cake?</i></td>
+      </tr>
+      <tr>
+        <td><i>He drinks coffee.</i></td>
+        <td><i><b>Does</b> he drink coffee?</i></td>
+        <td><i><b>What</b> does he drink?</i></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">In questions, the <strong>auxiliary verb (do/does/did/is/are/can)</strong> comes BEFORE the subject. This is called <strong>inversion</strong>!</div>
+
+  <div class="warn-box">In WH- questions where WH is the <strong>subject</strong>, there is NO inversion and NO do/does/did! e.g. <em>"<strong>Who</strong> made dinner?"</em> — NOT "Who did make dinner?"</div>
+
+  <!-- Quick visual summary -->
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:16px; margin-top:8px;">
+    <div style="background:var(--a-light);border:2px solid var(--a-mid);border-radius:var(--rad);padding:20px;">
+      <div style="font-family:'Righteous',cursive;font-size:1.1rem;color:var(--a);margin-bottom:8px;">🔵 Yes/No Questions</div>
+      <div style="font-size:.88rem;font-weight:700;color:var(--ink);background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:8px;">Aux + Subject + Verb + ?</div>
+      <div style="font-size:.85rem;color:var(--ink2);"><em>Do you like pizza? ✅<br>Is she at home? ✅<br>Can they come? ✅</em></div>
+    </div>
+    <div style="background:var(--b-light);border:2px solid var(--b-mid);border-radius:var(--rad);padding:20px;">
+      <div style="font-family:'Righteous',cursive;font-size:1.1rem;color:var(--b);margin-bottom:8px;">🟣 WH- Subject Q.</div>
+      <div style="font-size:.88rem;font-weight:700;color:var(--ink);background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:8px;">WH + Verb + Object + ?</div>
+      <div style="font-size:.85rem;color:var(--ink2);"><em>Who called you? ✅<br>What happened? ✅<br>Which team won? ✅</em></div>
+    </div>
+    <div style="background:var(--c-light);border:2px solid var(--c-mid);border-radius:var(--rad);padding:20px;">
+      <div style="font-family:'Righteous',cursive;font-size:1.1rem;color:var(--c);margin-bottom:8px;">🩷 WH- Object Q.</div>
+      <div style="font-size:.88rem;font-weight:700;color:var(--ink);background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:8px;">WH + Aux + Sub + Verb + ?</div>
+      <div style="font-size:.85rem;color:var(--ink2);"><em>What do you eat? ✅<br>Where does she live? ✅<br>Why did he leave? ✅</em></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =========================================================
+     WH WORDS
+========================================================= -->
+<div id="whwords" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>❓ WH- Question Words</h2>
+    <p>These special words start WH- questions. Each one asks about something different. Click any card to see more!</p>
+  </div>
+
+  <div class="wh-grid" id="whGrid">
+    <div class="wh-card" onclick="showWhModal('What','asks about things or actions','🧸','What do you want? / What is this?','a thing, action, or idea')">
+      <div class="wh-emoji">🧸</div>
+      <div class="wh-word">What</div>
+      <div class="wh-use">Things / Actions</div>
+      <div class="wh-ex">"What do you eat for breakfast?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('Who','asks about people','👤','Who is your teacher? / Who called?','a person (subject or object)')">
+      <div class="wh-emoji">👤</div>
+      <div class="wh-word">Who</div>
+      <div class="wh-use">People</div>
+      <div class="wh-ex">"Who is your best friend?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('Where','asks about places','📍','Where do you live? / Where is the school?','a place or location')">
+      <div class="wh-emoji">📍</div>
+      <div class="wh-word">Where</div>
+      <div class="wh-use">Places</div>
+      <div class="wh-ex">"Where do you go to school?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('When','asks about time','⏰','When does the class start? / When is your birthday?','a time or date')">
+      <div class="wh-emoji">⏰</div>
+      <div class="wh-word">When</div>
+      <div class="wh-use">Time</div>
+      <div class="wh-ex">"When does school start?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('Why','asks about reasons','🤔','Why are you late? / Why do you like English?','a reason or cause')">
+      <div class="wh-emoji">🤔</div>
+      <div class="wh-word">Why</div>
+      <div class="wh-use">Reasons</div>
+      <div class="wh-ex">"Why are you late today?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('How','asks about manner or method','⚙️','How do you travel to school? / How are you?','a manner, method, or condition')">
+      <div class="wh-emoji">⚙️</div>
+      <div class="wh-word">How</div>
+      <div class="wh-use">Manner / Method</div>
+      <div class="wh-ex">"How do you come to school?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('Which','chooses between options','🔀','Which color do you prefer? / Which team won?','a choice between specific options')">
+      <div class="wh-emoji">🔀</div>
+      <div class="wh-word">Which</div>
+      <div class="wh-use">Choices</div>
+      <div class="wh-ex">"Which sport do you play?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('Whose','asks about possession','🎒','Whose bag is this? / Whose turn is it?','ownership or possession')">
+      <div class="wh-emoji">🎒</div>
+      <div class="wh-word">Whose</div>
+      <div class="wh-use">Possession</div>
+      <div class="wh-ex">"Whose pencil is on the desk?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('How much / How many','asks about quantity','🔢','How many students are there? / How much water do you drink?','quantity — much for uncountable, many for countable')">
+      <div class="wh-emoji">🔢</div>
+      <div class="wh-word">How many/much</div>
+      <div class="wh-use">Quantity</div>
+      <div class="wh-ex">"How many brothers do you have?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('How old','asks about age','🎂','How old are you? / How old is your dog?','age of a person or thing')">
+      <div class="wh-emoji">🎂</div>
+      <div class="wh-word">How old</div>
+      <div class="wh-use">Age</div>
+      <div class="wh-ex">"How old is your teacher?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('How far','asks about distance','🗺️','How far is the school? / How far did you run?','distance between two places')">
+      <div class="wh-emoji">🗺️</div>
+      <div class="wh-word">How far</div>
+      <div class="wh-use">Distance</div>
+      <div class="wh-ex">"How far is your house?"</div>
+    </div>
+    <div class="wh-card" onclick="showWhModal('How long','asks about duration','⏳','How long does the trip take? / How long have you studied?','length of time')">
+      <div class="wh-emoji">⏳</div>
+      <div class="wh-word">How long</div>
+      <div class="wh-use">Duration</div>
+      <div class="wh-ex">"How long is the movie?"</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =========================================================
+     FORMULAS
+========================================================= -->
+<div id="formulas" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>📐 The Formulas</h2>
+    <p>Every question type follows a clear pattern. Learn the formula, master the structure!</p>
+  </div>
+
+  <!-- YES/NO -->
+  <div class="formula-block blue" data-num="1">
+    <div class="formula-label lbl-blue"><span>Type 1</span> &nbsp;🔵 Yes/No Questions</div>
+    <div style="font-weight:800;font-size:1rem;color:var(--a);margin-bottom:14px;">Auxiliary Verb + Subject + Main Verb + … + ?</div>
+    <div class="formula-row">
+      <div class="fword fw-aux">Aux (Do/Does/Did/Is/Are/Can)</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-sub">Subject</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-verb">Main Verb</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-rest">… ?</div>
+    </div>
+
+    <div class="demo-box" style="margin-top:16px;background:white;border:2px solid var(--a-mid);">
+      <div style="font-weight:800;color:var(--a);margin-bottom:12px;font-size:.9rem;">🔍 See how the words move from statement → question:</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;">She <em style="color:var(--a);font-style:normal;">eats</em> pizza.</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--a-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--a-mid);"><em style="color:var(--a);font-style:normal;">Does</em> she eat pizza?</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;">They <em style="color:var(--a);font-style:normal;">played</em> chess.</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--a-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--a-mid);"><em style="color:var(--a);font-style:normal;">Did</em> they play chess?</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;">He <em style="color:var(--a);font-style:normal;">is</em> tired.</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--a-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--a-mid);"><em style="color:var(--a);font-style:normal;">Is</em> he tired?</div>
+      </div>
+    </div>
+
+    <div class="formula-examples">
+      <div class="fex blue"><div class="fex-emoji">🎵</div><div class="fex-text"><em>Do</em> you like music? <div class="fex-answer">Answer: <b>Yes, I do</b> / <b>No, I don't</b></div></div></div>
+      <div class="fex blue"><div class="fex-emoji">🏫</div><div class="fex-text"><em>Does</em> she go to school? <div class="fex-answer">Answer: <b>Yes, she does</b> / <b>No, she doesn't</b></div></div></div>
+      <div class="fex blue"><div class="fex-emoji">⚽</div><div class="fex-text"><em>Did</em> they win the match? <div class="fex-answer">Answer: <b>Yes, they did</b> / <b>No, they didn't</b></div></div></div>
+      <div class="fex blue"><div class="fex-emoji">🏊</div><div class="fex-text"><em>Can</em> he swim? <div class="fex-answer">Answer: <b>Yes, he can</b> / <b>No, he can't</b></div></div></div>
+      <div class="fex blue"><div class="fex-emoji">📚</div><div class="fex-text"><em>Are</em> they studying? <div class="fex-answer">Answer: <b>Yes, they are</b> / <b>No, they aren't</b></div></div></div>
+    </div>
+  </div>
+
+  <!-- WH OBJECT -->
+  <div class="formula-block pink" data-num="2">
+    <div class="formula-label lbl-pink"><span>Type 2</span> &nbsp;🩷 WH- Object Questions</div>
+    <div style="font-weight:800;font-size:1rem;color:var(--c);margin-bottom:14px;">WH Word + Aux + Subject + Main Verb + … + ?</div>
+    <div class="formula-row">
+      <div class="fword fw-wh">WH Word</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-aux">Aux (do/does/did)</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-sub">Subject</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-verb">Verb</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-rest">… ?</div>
+    </div>
+    <div class="tip-box" style="margin:12px 0 10px;">The WH word REPLACES the part of the sentence you are asking about!</div>
+    <div class="demo-box" style="margin-top:4px;background:white;border:2px solid var(--c-mid);">
+      <div style="font-weight:800;color:var(--c);margin-bottom:12px;font-size:.9rem;">🔍 See how WH words replace information:</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;">She eats <u>pizza</u>. → asking about pizza</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--c-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--c-mid);"><em style="color:var(--c);font-style:normal;">What</em> does she eat?</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;">He lives <u>in London</u>. → asking about London</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--c-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--c-mid);"><em style="color:var(--c);font-style:normal;">Where</em> does he live?</div>
+      </div>
+    </div>
+    <div class="formula-examples">
+      <div class="fex pink"><div class="fex-emoji">🍎</div><div class="fex-text"><strong>What</strong> <em>do</em> you eat for lunch? <div class="fex-answer">Answer: <b>I eat a sandwich.</b></div></div></div>
+      <div class="fex pink"><div class="fex-emoji">📍</div><div class="fex-text"><strong>Where</strong> <em>does</em> she live? <div class="fex-answer">Answer: <b>She lives in Cochabamba.</b></div></div></div>
+      <div class="fex pink"><div class="fex-emoji">🕐</div><div class="fex-text"><strong>When</strong> <em>do</em> they wake up? <div class="fex-answer">Answer: <b>They wake up at 7 AM.</b></div></div></div>
+      <div class="fex pink"><div class="fex-emoji">🎬</div><div class="fex-text"><strong>Why</strong> <em>did</em> he leave early? <div class="fex-answer">Answer: <b>Because he was tired.</b></div></div></div>
+      <div class="fex pink"><div class="fex-emoji">🚌</div><div class="fex-text"><strong>How</strong> <em>do</em> you come to school? <div class="fex-answer">Answer: <b>I come by bus.</b></div></div></div>
+    </div>
+  </div>
+
+  <!-- WH SUBJECT -->
+  <div class="formula-block violet" data-num="3">
+    <div class="formula-label lbl-violet"><span>Type 3</span> &nbsp;🟣 WH- Subject Questions</div>
+    <div style="font-weight:800;font-size:1rem;color:var(--b);margin-bottom:14px;">WH Word + Verb + … + ? &nbsp;(NO auxiliary / NO inversion!)</div>
+    <div class="formula-row">
+      <div class="fword fw-wh">WH Word (= Subject)</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-verb">Verb (+ -s)</div>
+      <div class="fword fw-plus">+</div>
+      <div class="fword fw-rest">Object / Rest ?</div>
+    </div>
+    <div class="warn-box" style="margin:12px 0;">The WH word IS the subject — so we DON'T use do/does/did and we DON'T invert! It follows the same order as a statement.</div>
+    <div class="demo-box" style="margin-top:4px;background:white;border:2px solid var(--b-mid);">
+      <div style="font-weight:800;color:var(--b);margin-bottom:12px;font-size:.9rem;">🔍 WH word = Subject (no do/does/did needed):</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="background:#F1F5F9;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;"><u>Maria</u> called me. → Who called?</div>
+        <span style="font-size:1.4rem;">→</span>
+        <div style="background:var(--b-light);border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;border:2px solid var(--b-mid);"><em style="color:var(--b);font-style:normal;">Who</em> called me? ✅</div>
+      </div>
+      <div style="background:#FFE4E6;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;color:#9B1C1C;display:inline-block;">❌ Who did call me? ← WRONG!</div>
+    </div>
+    <div class="formula-examples">
+      <div class="fex violet"><div class="fex-emoji">👤</div><div class="fex-text"><strong>Who</strong> <em>lives</em> next door? <div class="fex-answer">Answer: <b>My aunt lives next door.</b></div></div></div>
+      <div class="fex violet"><div class="fex-emoji">🎂</div><div class="fex-text"><strong>What</strong> <em>happened</em> at the party? <div class="fex-answer">Answer: <b>They sang happy birthday.</b></div></div></div>
+      <div class="fex violet"><div class="fex-emoji">🏆</div><div class="fex-text"><strong>Which team</strong> <em>won</em> the game? <div class="fex-answer">Answer: <b>The red team won.</b></div></div></div>
+      <div class="fex violet"><div class="fex-emoji">📞</div><div class="fex-text"><strong>Who</strong> <em>called</em> you? <div class="fex-answer">Answer: <b>My mom called me.</b></div></div></div>
+    </div>
+  </div>
+
+  <!-- DO/DOES/DID Table -->
+  <div style="background:var(--a-light);border-radius:var(--rad-lg);padding:24px;border:2px solid var(--a-mid);margin-top:8px;">
+    <div style="font-family:'Righteous',cursive;font-size:1.1rem;color:var(--a);margin-bottom:16px;">🔵 When to use Do / Does / Did</div>
+    <table style="width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+      <thead>
+        <tr>
+          <th style="background:var(--a);color:#fff;padding:12px 16px;font-size:.82rem;text-align:left;">Auxiliary</th>
+          <th style="background:var(--a);color:#fff;padding:12px 16px;font-size:.82rem;text-align:left;">Use with</th>
+          <th style="background:var(--a);color:#fff;padding:12px 16px;font-size:.82rem;text-align:left;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:11px 16px;background:#fff;font-weight:700;color:var(--a);">DO</td><td style="padding:11px 16px;background:#fff;">I / You / We / They (present)</td><td style="padding:11px 16px;background:#fff;font-style:italic;">Do you play guitar?</td></tr>
+        <tr><td style="padding:11px 16px;background:#F8FAFF;font-weight:700;color:var(--a);">DOES</td><td style="padding:11px 16px;background:#F8FAFF;">He / She / It (present)</td><td style="padding:11px 16px;background:#F8FAFF;font-style:italic;">Does she like cats?</td></tr>
+        <tr><td style="padding:11px 16px;background:#fff;font-weight:700;color:var(--a);">DID</td><td style="padding:11px 16px;background:#fff;">All subjects (past)</td><td style="padding:11px 16px;background:#fff;font-style:italic;">Did they go to the park?</td></tr>
+        <tr><td style="padding:11px 16px;background:#F8FAFF;font-weight:700;color:var(--a);">IS / ARE / WAS / WERE</td><td style="padding:11px 16px;background:#F8FAFF;">With "be" verbs</td><td style="padding:11px 16px;background:#F8FAFF;font-style:italic;">Is he at school? / Are they happy?</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box" style="margin-top:14px;margin-bottom:0;">After DO / DOES / DID → always use the <strong>base form</strong> of the verb! (play, eat, go — NOT plays, ate, went)</div>
+  </div>
+</div>
+</div>
+
+<!-- =========================================================
+     EXAMPLES
+========================================================= -->
+<div id="examples" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>💬 Real-Life Examples</h2>
+    <p>All types of questions in context — school, home, sports, food, and more!</p>
+  </div>
+
+  <div class="deck-filter" id="deckFilter">
+    <button class="df-btn on" onclick="filterEx('all',this)">All</button>
+    <button class="df-btn" onclick="filterEx('yesno',this)">🔵 Yes/No</button>
+    <button class="df-btn" onclick="filterEx('whobj',this)">🩷 WH Object</button>
+    <button class="df-btn" onclick="filterEx('whsub',this)">🟣 WH Subject</button>
+    <button class="df-btn" onclick="filterEx('school',this)">🏫 School</button>
+    <button class="df-btn" onclick="filterEx('home',this)">🏠 Home</button>
+    <button class="df-btn" onclick="filterEx('food',this)">🍽️ Food</button>
+  </div>
+
+  <div class="ex-deck" id="exDeck"></div>
+</div>
+</div>
+
+<!-- =========================================================
+     BUILDER
+========================================================= -->
+<div id="builder" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🔨 Question Builder</h2>
+    <p>Click the words in the correct order to build the question!</p>
+  </div>
+  <div id="builderSets"></div>
+</div>
+</div>
+
+<!-- =========================================================
+     QUIZ
+========================================================= -->
+<div id="quiz" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🎯 Multiple Choice Quiz</h2>
+    <p>Choose the correct option to complete each question!</p>
+  </div>
+  <div class="quiz-header">
+    <div class="quiz-score"><div class="qs-num" id="qscore">0</div><div class="qs-lbl">Score</div></div>
+    <div class="quiz-prog-wrap">
+      <div class="qpw-label">Progress: <span id="qprogTxt">0</span> / 12</div>
+      <div class="qpw-bar"><div class="qpw-fill" id="qprogFill" style="width:0%"></div></div>
+    </div>
+    <button class="btn btn-out" onclick="resetQuiz()">🔄 Restart</button>
+  </div>
+  <div id="quizContainer"></div>
+  <div class="complete-banner" id="quizComplete">
+    <h3>🏆 Quiz Complete!</h3>
+    <p id="quizCompleteMsg"></p>
+  </div>
+</div>
+</div>
+
+<!-- =========================================================
+     FILL BLANKS
+========================================================= -->
+<div id="fill" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>✏️ Fill in the Blanks</h2>
+    <p>Type the missing word(s) to complete each question correctly!</p>
+  </div>
+  <div style="background:var(--a-light);border-radius:var(--rad);padding:14px 20px;margin-bottom:22px;font-size:.88rem;font-weight:700;color:var(--a);border:2px solid var(--a-mid);">
+    💡 Word bank: <strong>do · does · did · is · are · what · where · when · why · who · how</strong>
+  </div>
+  <div id="fillContainer"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;">
+    <button class="btn btn-a" onclick="checkFill()">✅ Check All</button>
+    <button class="btn btn-out" onclick="resetFill()">🔄 Try Again</button>
+  </div>
+  <div class="feedback-box" id="fillFb"></div>
+</div>
+</div>
+
+<!-- =========================================================
+     REORDER
+========================================================= -->
+<div id="reorder" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🔀 Sentence Reorder</h2>
+    <p>Drag the words into the correct order to form a proper question!</p>
+  </div>
+  <div id="reorderContainer"></div>
+</div>
+</div>
+
+<!-- =========================================================
+     MATCH
+========================================================= -->
+<div id="match" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>🔗 Matching Game</h2>
+    <p>Match each question on the left with its correct answer on the right!</p>
+  </div>
+  <div style="background:var(--b-light);border-radius:var(--rad);padding:14px 20px;margin-bottom:20px;font-size:.88rem;font-weight:700;color:var(--b);border:2px solid var(--b-mid);">
+    🟣 Matched: <span id="matchScore">0</span> / 8 &nbsp;&nbsp;
+    <button class="btn btn-out" style="font-size:.78rem;padding:5px 14px;" onclick="resetMatch()">🔄 Reset</button>
+  </div>
+  <div class="match-cols">
+    <div class="match-side" id="matchLeft"></div>
+    <div class="match-side" id="matchRight"></div>
+  </div>
+  <div class="feedback-box" id="matchFb"></div>
+</div>
+</div>
+
+<!-- =========================================================
+     TRUE / FALSE
+========================================================= -->
+<div id="tf" class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>✅ True or False?</h2>
+    <p>Is each question grammatically correct? Decide TRUE or FALSE!</p>
+  </div>
+  <div style="background:var(--d-light);border-radius:var(--rad);padding:14px 20px;margin-bottom:22px;font-size:.88rem;font-weight:700;color:var(--d);border:2px solid var(--d-mid);">
+    ✅ Correct: <span id="tfScore">0</span> &nbsp;&nbsp;
+    <button class="btn btn-out" style="font-size:.78rem;padding:5px 14px;" onclick="resetTF()">🔄 Reset</button>
+  </div>
+  <div id="tfContainer"></div>
+</div>
+</div>
+
+<!-- WH MODAL -->
+<div id="whModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;" onclick="closeWhModal(event)">
+  <div style="background:#fff;border-radius:var(--rad-lg);padding:30px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);animation:popIn .35s ease;" id="whModalContent" onclick="event.stopPropagation()">
+    <div id="whModalBody"></div>
+    <button class="btn btn-a" style="margin-top:16px;width:100%;" onclick="document.getElementById('whModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<!-- Confetti -->
+<div class="cf" id="cfContainer"></div>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+const examplesData = [
+  // Yes/No
+  { type:'yesno', cat:'school', emoji:'📚', tag:'Yes/No', q:'<em class="hl-aux">Do</em> you have homework today?', ans:'Yes, I do. / No, I don\'t.' },
+  { type:'yesno', cat:'home',   emoji:'🏠', tag:'Yes/No', q:'<em class="hl-aux">Is</em> your mom at home?', ans:'Yes, she is. / No, she isn\'t.' },
+  { type:'yesno', cat:'food',   emoji:'🍕', q:'<em class="hl-aux">Do</em> you like pizza?', tag:'Yes/No', ans:'Yes, I do. / No, I don\'t.' },
+  { type:'yesno', cat:'school', emoji:'🏫', tag:'Yes/No', q:'<em class="hl-aux">Does</em> your teacher speak Spanish?', ans:'Yes, she does. / No, she doesn\'t.' },
+  { type:'yesno', cat:'home',   emoji:'🐕', tag:'Yes/No', q:'<em class="hl-aux">Do</em> you have a pet?', ans:'Yes, I do. / No, I don\'t.' },
+  { type:'yesno', cat:'school', emoji:'⚽', tag:'Yes/No', q:'<em class="hl-aux">Did</em> they win the match?', ans:'Yes, they did. / No, they didn\'t.' },
+  { type:'yesno', cat:'food',   emoji:'🥦', tag:'Yes/No', q:'<em class="hl-aux">Does</em> she eat vegetables?', ans:'Yes, she does.' },
+  { type:'yesno', cat:'home',   emoji:'📺', tag:'Yes/No', q:'<em class="hl-aux">Are</em> they watching TV?', ans:'Yes, they are.' },
+  // WH Object
+  { type:'whobj', cat:'food',   emoji:'🍳', tag:'WH Object', q:'<strong class="hl-wh">What</strong> <em class="hl-aux">do</em> you eat for breakfast?', ans:'I eat eggs and toast.' },
+  { type:'whobj', cat:'school', emoji:'📍', tag:'WH Object', q:'<strong class="hl-wh">Where</strong> <em class="hl-aux">do</em> you study?', ans:'I study at home.' },
+  { type:'whobj', cat:'home',   emoji:'⏰', tag:'WH Object', q:'<strong class="hl-wh">When</strong> <em class="hl-aux">do</em> you wake up?', ans:'I wake up at 6:30 AM.' },
+  { type:'whobj', cat:'school', emoji:'🤔', tag:'WH Object', q:'<strong class="hl-wh">Why</strong> <em class="hl-aux">did</em> you miss class?', ans:'Because I was sick.' },
+  { type:'whobj', cat:'home',   emoji:'🚌', tag:'WH Object', q:'<strong class="hl-wh">How</strong> <em class="hl-aux">do</em> you come to school?', ans:'I come by bus.' },
+  { type:'whobj', cat:'food',   emoji:'🎂', tag:'WH Object', q:'<strong class="hl-wh">What</strong> <em class="hl-aux">does</em> she like to eat?', ans:'She likes cake and fruit.' },
+  { type:'whobj', cat:'school', emoji:'🎒', tag:'WH Object', q:'<strong class="hl-wh">Whose</strong> bag <em class="hl-aux">is</em> this?', ans:'It\'s Maria\'s bag.' },
+  { type:'whobj', cat:'home',   emoji:'📱', tag:'WH Object', q:'<strong class="hl-wh">Who</strong> <em class="hl-aux">did</em> you call?', ans:'I called my friend.' },
+  // WH Subject
+  { type:'whsub', cat:'school', emoji:'👤', tag:'WH Subject', q:'<strong class="hl-wh">Who</strong> teaches you English?', ans:'Ms. Garcia teaches me English.' },
+  { type:'whsub', cat:'home',   emoji:'🍽️', tag:'WH Subject', q:'<strong class="hl-wh">Who</strong> cooks dinner at home?', ans:'My mom cooks dinner.' },
+  { type:'whsub', cat:'school', emoji:'🏆', tag:'WH Subject', q:'<strong class="hl-wh">Which team</strong> won the game?', ans:'The blue team won.' },
+  { type:'whsub', cat:'food',   emoji:'🤯', tag:'WH Subject', q:'<strong class="hl-wh">What</strong> happened to the cookies?', ans:'My brother ate them!' },
+  { type:'whsub', cat:'home',   emoji:'📞', tag:'WH Subject', q:'<strong class="hl-wh">Who</strong> called you last night?', ans:'My cousin called me.' },
+  { type:'whsub', cat:'school', emoji:'💡', tag:'WH Subject', q:'<strong class="hl-wh">What</strong> makes you happy?', ans:'Playing with my friends makes me happy.' },
+];
+
+const quizData = [
+  { q:'___ you like football?', ans:'Do', opts:['Do','Does','Did','Are'], hint:'I / You / We / They in present', type:'yesno' },
+  { q:'___ she have a cat?', ans:'Does', opts:['Do','Does','Did','Is'], hint:'He / She / It in present', type:'yesno' },
+  { q:'___ they go to the park yesterday?', ans:'Did', opts:['Do','Does','Did','Were'], hint:'Past tense for all subjects', type:'yesno' },
+  { q:'What ___ you do after school?', ans:'do', opts:['do','does','did','are'], hint:'I/You present tense', type:'whobj' },
+  { q:'Where ___ she live?', ans:'does', opts:['do','does','did','is'], hint:'She = does', type:'whobj' },
+  { q:'Why ___ he leave early?', ans:'did', opts:['does','do','did','was'], hint:'Past tense question', type:'whobj' },
+  { q:'___ is your best friend?', ans:'Who', opts:['Who','What','Where','Which'], hint:'Asking about a person', type:'whsub' },
+  { q:'___ made the mess?', ans:'Who', opts:['Who','What','How','When'], hint:'Asking about a person (subject)', type:'whsub' },
+  { q:'___ happened in class today?', ans:'What', opts:['What','Who','Why','Where'], hint:'Asking about an event/thing', type:'whsub' },
+  { q:'How ___ you come to school?', ans:'do', opts:['do','does','did','are'], hint:'Asking about manner/method', type:'whobj' },
+  { q:'___ team won the championship?', ans:'Which', opts:['Which','Whose','What','Who'], hint:'Choosing between specific options', type:'whsub' },
+  { q:'When ___ your birthday?', ans:'is', opts:['do','does','is','did'], hint:'Using "be" verb with time', type:'yesno' },
+];
+
+const fillData = [
+  { before:'', middle:'do', after:'you play video games after school?', label:'___ you play video games after school?', answer:'Do', hint:'Yes/No Q. with You' },
+  { before:'What', middle:'does', after:'your dad do for work?', label:'What ___ your dad do for work?', answer:'does', hint:'WH Object, He/She' },
+  { before:'', middle:'Who', after:'called you this morning?', label:'___ called you this morning?', answer:'Who', hint:'WH Subject Q. — person' },
+  { before:'Where', middle:'did', after:'you go last weekend?', label:'Where ___ you go last weekend?', answer:'did', hint:'Past tense Q.' },
+  { before:'', middle:'Are', after:'they your classmates?', label:'___ they your classmates?', answer:'Are', hint:'Yes/No with "be" + They' },
+  { before:'Why', middle:'do', after:'you study English?', label:'Why ___ you study English?', answer:'do', hint:'WH Object, I/You' },
+  { before:'', middle:'What', after:'makes you laugh?', label:'___ makes you laugh?', answer:'What', hint:'WH Subject Q. — thing' },
+  { before:'How many students', middle:'are', after:'in your class?', label:'How many students ___ in your class?', answer:'are', hint:'Using "be" with plural' },
+  { before:'', middle:'Did', after:'she finish her homework?', label:'___ she finish her homework?', answer:'Did', hint:'Yes/No, past tense' },
+  { before:'', middle:'Whose', after:'pencil is on the floor?', label:'___ pencil is on the floor?', answer:'Whose', hint:'Asking about possession' },
+];
+
+const reorderData = [
+  { words:['Do','you','like','English','?'], answer:'Do you like English ?', hint:'Yes/No Q.' },
+  { words:['does','she','What','eat','?'], answer:'What does she eat ?', hint:'WH Object Q.' },
+  { words:['called','Who','you','?'], answer:'Who called you ?', hint:'WH Subject Q.' },
+  { words:['they','Did','the','win','game','?'], answer:'Did they win the game ?', hint:'Yes/No Q. — Past' },
+  { words:['live','Where','do','you','?'], answer:'Where do you live ?', hint:'WH Object Q.' },
+  { words:['happened','What','?'], answer:'What happened ?', hint:'WH Subject Q.' },
+  { words:['Does','cat','have','a','she','?'], answer:'Does she have a cat ?', hint:'Yes/No Q. — Does' },
+  { words:['you','come','How','to','school','do','?'], answer:'How do you come to school ?', hint:'WH Object Q.' },
+];
+
+const matchData = [
+  { q:'Do you like chess?', a:'Yes, I do.' },
+  { q:'What does she eat?', a:'She eats rice.' },
+  { q:'Who lives here?', a:'My grandma lives here.' },
+  { q:'Where do they play?', a:'They play at the park.' },
+  { q:'Did he call you?', a:'No, he didn\'t.' },
+  { q:'Why are you late?', a:'Because I missed the bus.' },
+  { q:'Which team won?', a:'The red team won.' },
+  { q:'How do you travel?', a:'I travel by bus.' },
+];
+
+const tfData = [
+  { stmt:'Do you like chocolate?', correct:true, exp:'✅ Correct! "Do + you + like" is the right Yes/No question order.' },
+  { stmt:'You do like chocolate?', correct:false, exp:'❌ Wrong! In Yes/No questions, the auxiliary (Do) comes FIRST: "Do you like chocolate?"' },
+  { stmt:'What does she eat?', correct:true, exp:'✅ Correct! "What + does + she + eat" is perfect WH Object Q. order.' },
+  { stmt:'What she does eat?', correct:false, exp:'❌ Wrong! The auxiliary "does" must come before the subject: "What does she eat?"' },
+  { stmt:'Who called you?', correct:true, exp:'✅ Correct! "Who" is the subject, so no auxiliary needed: Who + called + you.' },
+  { stmt:'Who did called you?', correct:false, exp:'❌ Wrong! When WHO is the subject, don\'t use "did": just "Who called you?"' },
+  { stmt:'Where did they go?', correct:true, exp:'✅ Correct! Past WH Object Q.: Where + did + they + go.' },
+  { stmt:'Where they did go?', correct:false, exp:'❌ Wrong! Correct order: "Where did they go?" — auxiliary before subject.' },
+  { stmt:'How many students are in the class?', correct:true, exp:'✅ Correct! With "be" verb: How many students + are (correct inversion).' },
+  { stmt:'Is she a good student?', correct:true, exp:'✅ Correct! Yes/No with "be": Is + she + adjective.' },
+];
+
+const builderSets = [
+  { label:'Build a Yes/No question 🔵', words:['Do','you','play','chess','?'], answer:'Do you play chess ?' },
+  { label:'Build a WH Object question 🩷', words:['What','does','he','eat','?'], answer:'What does he eat ?' },
+  { label:'Build a WH Subject question 🟣', words:['Who','made','this','?'], answer:'Who made this ?' },
+  { label:'Build a past Yes/No question 🔵', words:['Did','she','win','the','game','?'], answer:'Did she win the game ?' },
+  { label:'Build a Where question 🩷', words:['Where','do','they','live','?'], answer:'Where do they live ?' },
+];
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function goSec(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.snav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el) el.classList.add('active');
+  // init sections
+  if(id === 'examples') renderExamples('all');
+  if(id === 'quiz') initQuiz();
+  if(id === 'fill') renderFill();
+  if(id === 'reorder') renderReorder();
+  if(id === 'match') renderMatch();
+  if(id === 'tf') renderTF();
+  if(id === 'builder') renderBuilder();
+}
+
+// ============================================================
+//  WH MODAL
+// ============================================================
+function showWhModal(word, use, emoji, examples, answers) {
+  const m = document.getElementById('whModal');
+  document.getElementById('whModalBody').innerHTML = `
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:3rem;margin-bottom:4px;">${emoji}</div>
+      <div style="font-family:'Righteous',cursive;font-size:2rem;color:var(--a);">${word}</div>
+      <div style="font-size:.85rem;font-weight:700;color:var(--ink2);margin-top:4px;">Used to ask about: ${use}</div>
+    </div>
+    <div style="font-size:.88rem;color:var(--ink2);margin-bottom:12px;"><strong>Ask about:</strong> ${answers}</div>
+    <div style="background:var(--a-light);border-radius:12px;padding:14px 16px;border:2px solid var(--a-mid);">
+      <div style="font-weight:800;font-size:.82rem;color:var(--a);margin-bottom:8px;">📝 EXAMPLES:</div>
+      ${examples.split('/').map(e => `<div style="font-size:.9rem;font-weight:600;padding:5px 0;border-bottom:1px solid #DBEAFE;color:var(--ink);">❓ ${e.trim()}</div>`).join('')}
+    </div>
+  `;
+  m.style.display = 'flex';
+}
+function closeWhModal(e) {
+  if(e.target === document.getElementById('whModal')) document.getElementById('whModal').style.display = 'none';
+}
+
+// ============================================================
+//  EXAMPLES
+// ============================================================
+function renderExamples(filter) {
+  const data = filter === 'all' ? examplesData : examplesData.filter(e => e.type === filter || e.cat === filter);
+  const iconClass = { yesno:'icon-blue', whobj:'icon-pink', whsub:'icon-violet' };
+  const tagClass = { yesno:'t-blue', whobj:'t-pink', whsub:'t-violet' };
+  document.getElementById('exDeck').innerHTML = data.map((e,i) => `
+    <div class="ex-item" style="animation-delay:${i*0.04}s">
+      <div class="ex-icon ${iconClass[e.type]||'icon-blue'}">${e.emoji}</div>
+      <div class="ex-body">
+        <div class="ex-tag ${tagClass[e.type]||'t-blue'}">${e.tag}</div>
+        <div class="ex-q">${e.q}</div>
+        <div class="ex-ans">💬 <b>${e.ans}</b></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterEx(filter, btn) {
+  document.querySelectorAll('.df-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderExamples(filter);
+}
+
+// ============================================================
+//  BUILDER
+// ============================================================
+let builderState = [];
+
+function renderBuilder() {
+  builderState = builderSets.map(s => []);
+  document.getElementById('builderSets').innerHTML = builderSets.map((s, si) => `
+    <div class="builder" id="bldr-${si}">
+      <div class="builder-title">${s.label}</div>
+      <div class="word-pool" id="pool-${si}">
+        ${[...s.words].sort(() => Math.random()-.5).map(w => `
+          <div class="wp-word" id="pw-${si}-${w.replace(/[^a-z0-9]/gi,'')}" onclick="placeBuilderWord(${si},'${w}',this)">${w}</div>
+        `).join('')}
+      </div>
+      <div class="answer-zone" id="az-${si}">
+        <span class="az-ph">Click words above to form the question...</span>
+      </div>
+      <div class="builder-btns">
+        <button class="btn btn-g" onclick="checkBuilder(${si},'${s.answer}')">✅ Check</button>
+        <button class="btn btn-out" onclick="resetBuilder(${si})">🔄 Reset</button>
+      </div>
+      <div class="feedback-box" id="bldr-fb-${si}"></div>
+    </div>
+  `).join('');
+}
+
+function placeBuilderWord(si, word, btn) {
+  if(btn.classList.contains('used')) return;
+  btn.classList.add('used');
+  builderState[si] = builderState[si] || [];
+  builderState[si].push(word);
+  const az = document.getElementById('az-' + si);
+  const ph = az.querySelector('.az-ph');
+  if(ph) ph.remove();
+  az.classList.add('has-content');
+  const chip = document.createElement('div');
+  chip.className = 'az-word';
+  chip.textContent = word;
+  chip.dataset.word = word;
+  chip.onclick = () => {
+    chip.remove();
+    btn.classList.remove('used');
+    builderState[si] = builderState[si].filter(w => w !== word);
+    if(!az.children.length) {
+      az.classList.remove('has-content');
+      az.innerHTML = '<span class="az-ph">Click words above to form the question...</span>';
+    }
+  };
+  az.appendChild(chip);
+}
+
+function checkBuilder(si, answer) {
+  const sentence = builderState[si].join(' ');
+  const fb = document.getElementById('bldr-fb-' + si);
+  if(sentence === answer) {
+    fb.className = 'feedback-box fb-ok';
+    fb.textContent = '🎉 Perfect! That\'s the correct question order!';
+    confetti();
+  } else {
+    fb.className = 'feedback-box fb-no';
+    fb.textContent = `❌ Not quite! Remember the formula. Correct: "${answer}"`;
+  }
+}
+
+function resetBuilder(si) {
+  builderState[si] = [];
+  document.getElementById(`az-${si}`).innerHTML = '<span class="az-ph">Click words above to form the question...</span>';
+  document.getElementById(`az-${si}`).classList.remove('has-content');
+  document.querySelectorAll(`#pool-${si} .wp-word`).forEach(w => w.classList.remove('used'));
+  document.getElementById(`bldr-fb-${si}`).className = 'feedback-box';
+}
+
+// ============================================================
+//  QUIZ
+// ============================================================
+let quizState = { score:0, answered:[] };
+
+function initQuiz() {
+  if(!quizState._init) { quizState = { score:0, answered:[], _init:true }; }
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const colors = { yesno:'blue', whobj:'pink', whsub:'violet' };
+  const labels = { yesno:'🔵 Yes/No', whobj:'🩷 WH Object', whsub:'🟣 WH Subject' };
+  document.getElementById('quizContainer').innerHTML = quizData.map((q,i) => {
+    const a = quizState.answered[i];
+    return `
+      <div class="quiz-card">
+        <div class="qcard-num">Question ${i+1} — <span style="color:var(--${colors[q.type]||'a'})">${labels[q.type]||''}</span></div>
+        <div class="qcard-q">${q.q.replace('___','<span class="blank">___</span>')} <span style="font-size:.8rem;color:var(--ink3);font-style:italic;">(${q.hint})</span></div>
+        <div class="opts-grid">
+          ${q.opts.map(opt => `
+            <button class="opt ${a?(opt===q.ans?'correct':(opt===a&&opt!==q.ans?'wrong':'')):''}${a?' ':''}"
+              ${a?'disabled':''} onclick="answerQ(${i},'${opt}',this)">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        ${a?`<div class="feedback-box ${a===q.ans?'fb-ok':'fb-no'}">${a===q.ans?'🎉 Correct!':'❌ Answer: <strong>'+q.ans+'</strong>'}</div>`:''}
+      </div>
+    `;
+  }).join('');
+  document.getElementById('qscore').textContent = quizState.score;
+  const done = quizState.answered.filter(Boolean).length;
+  document.getElementById('qprogTxt').textContent = done;
+  document.getElementById('qprogFill').style.width = (done/quizData.length*100)+'%';
+}
+
+function answerQ(i, choice) {
+  if(quizState.answered[i]) return;
+  quizState.answered[i] = choice;
+  if(choice === quizData[i].ans) { quizState.score++; confetti(); }
+  renderQuiz();
+  const done = quizState.answered.filter(Boolean).length;
+  if(done === quizData.length) {
+    const b = document.getElementById('quizComplete');
+    b.style.display = 'block';
+    document.getElementById('quizCompleteMsg').textContent =
+      `You scored ${quizState.score}/${quizData.length}! ${quizState.score===quizData.length?'🏆 PERFECT score!':quizState.score>=9?'⭐ Great job!':'📚 Keep practicing!'}`;
+    confetti();
+  }
+}
+
+function resetQuiz() {
+  quizState = { score:0, answered:[], _init:true };
+  document.getElementById('quizComplete').style.display = 'none';
+  renderQuiz();
+}
+
+// ============================================================
+//  FILL BLANKS
+// ============================================================
+function renderFill() {
+  document.getElementById('fillContainer').innerHTML = fillData.map((f,i) => `
+    <div class="fill-item" id="fi-${i}">
+      <div class="fi-num">${i+1}</div>
+      <span>${f.label.replace('___', `<input class="fi-input" id="fi-inp-${i}" type="text" placeholder="?" autocomplete="off">`)}</span>
+      <span class="fi-hint">💡 ${f.hint}</span>
+    </div>
+  `).join('');
+  document.getElementById('fillFb').className = 'feedback-box';
+}
+
+function checkFill() {
+  let correct = 0;
+  fillData.forEach((f,i) => {
+    const inp = document.getElementById('fi-inp-' + i);
+    const val = inp.value.trim().toLowerCase();
+    const ans = f.answer.toLowerCase();
+    inp.className = val === ans ? 'fi-input ok' : 'fi-input bad';
+    if(val === ans) correct++;
+    else if(!val) inp.value = f.answer;
+  });
+  const fb = document.getElementById('fillFb');
+  if(correct === fillData.length) {
+    fb.className = 'feedback-box fb-ok';
+    fb.textContent = `🎉 Perfect! All ${fillData.length} answers correct!`;
+    confetti();
+  } else {
+    fb.className = 'feedback-box fb-no';
+    fb.textContent = `You got ${correct}/${fillData.length} correct. Wrong answers are shown in red with the correct answer filled in.`;
+  }
+}
+
+function resetFill() {
+  renderFill();
+  document.getElementById('fillFb').className = 'feedback-box';
+}
+
+// ============================================================
+//  REORDER
+// ============================================================
+function renderReorder() {
+  document.getElementById('reorderContainer').innerHTML = reorderData.map((r,ri) => {
+    const shuffled = [...r.words].sort(() => Math.random()-.5);
+    return `
+      <div class="ro-set">
+        <div class="ro-label">Sentence ${ri+1} — 💡 ${r.hint}</div>
+        <div class="ro-words" id="ro-${ri}">
+          ${shuffled.map(w => `<div class="ro-word" draggable="true" data-word="${w}">${w}</div>`).join('')}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-g" style="font-size:.82rem;padding:8px 18px;" onclick="checkReorder(${ri},'${r.answer}')">✅ Check</button>
+          <button class="btn btn-out" style="font-size:.82rem;padding:8px 18px;" onclick="shuffleRO(${ri})">🔀 Shuffle</button>
+        </div>
+        <div class="feedback-box" id="ro-fb-${ri}"></div>
+      </div>
+    `;
+  }).join('');
+  document.querySelectorAll('.ro-word').forEach(setupDrag);
+}
+
+function setupDrag(el) {
+  el.addEventListener('dragstart', e => { e.dataTransfer.setData('text', el.dataset.word); el.classList.add('dragging'); window._dragEl = el; });
+  el.addEventListener('dragend', () => el.classList.remove('dragging'));
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag-over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.classList.remove('drag-over');
+    const drag = window._dragEl;
+    if(drag && drag !== el) {
+      const p = el.parentNode;
+      const all = [...p.children];
+      if(all.indexOf(drag) < all.indexOf(el)) p.insertBefore(drag, el.nextSibling);
+      else p.insertBefore(drag, el);
+    }
+  });
+}
+
+function checkReorder(ri, answer) {
+  const words = [...document.querySelectorAll(`#ro-${ri} .ro-word`)].map(w => w.textContent).join(' ');
+  const fb = document.getElementById('ro-fb-' + ri);
+  if(words === answer) { fb.className = 'feedback-box fb-ok'; fb.textContent = '🎉 Correct question order!'; confetti(); }
+  else { fb.className = 'feedback-box fb-no'; fb.textContent = `❌ Correct order: "${answer}"`; }
+}
+
+function shuffleRO(ri) {
+  const cont = document.getElementById('ro-' + ri);
+  const words = [...cont.querySelectorAll('.ro-word')].sort(() => Math.random()-.5);
+  cont.innerHTML = ''; words.forEach(w => cont.appendChild(w));
+  document.querySelectorAll('.ro-word').forEach(setupDrag);
+  document.getElementById('ro-fb-' + ri).className = 'feedback-box';
+}
+
+// ============================================================
+//  MATCH
+// ============================================================
+let matchState = { sel: null, matched: 0 };
+
+function renderMatch() {
+  const shuffledA = [...matchData].sort(() => Math.random()-.5);
+  const shuffledR = [...matchData].sort(() => Math.random()-.5);
+  document.getElementById('matchLeft').innerHTML = `<div class="match-col-label">❓ Questions</div>` + shuffledA.map((m,i) => `
+    <div class="mc-item mc-left" id="ml-${i}" data-val="${m.q}" onclick="selectMatch('left',${i},'${m.q.replace(/'/g,"\\'")}')">
+      ${m.q}
+    </div>`).join('');
+  document.getElementById('matchRight').innerHTML = `<div class="match-col-label">💬 Answers</div>` + shuffledR.map((m,i) => `
+    <div class="mc-item mc-right" id="mr-${i}" data-val="${m.q}" onclick="selectMatch('right',${i},'${m.q.replace(/'/g,"\\'")}')">
+      ${m.a}
+    </div>`).join('');
+  matchState = { sel:null, matched:0 };
+  document.getElementById('matchScore').textContent = 0;
+  document.getElementById('matchFb').className = 'feedback-box';
+
+  // store answer key on right items
+  shuffledR.forEach((m,i) => {
+    document.getElementById('mr-' + i).dataset.answerFor = m.q;
+  });
+}
+
+function selectMatch(side, i, value) {
+  const prefix = side === 'left' ? 'ml' : 'mr';
+  const el = document.getElementById(prefix + '-' + i);
+  if(el.classList.contains('matched')) return;
+
+  if(!matchState.sel) {
+    matchState.sel = { side, i, value };
+    el.classList.add('sel');
+  } else {
+    if(matchState.sel.side === side) {
+      document.getElementById((matchState.sel.side==='left'?'ml':'mr') + '-' + matchState.sel.i).classList.remove('sel');
+      matchState.sel = { side, i, value };
+      el.classList.add('sel');
+      return;
+    }
+    const leftEl = side === 'left' ? el : document.getElementById('ml-' + matchState.sel.i);
+    const rightEl = side === 'right' ? el : document.getElementById('mr-' + matchState.sel.i);
+    const leftVal = leftEl.dataset.val;
+    if(rightEl.dataset.answerFor === leftVal) {
+      leftEl.classList.remove('sel'); leftEl.classList.add('matched');
+      rightEl.classList.remove('sel'); rightEl.classList.add('matched');
+      matchState.matched++;
+      document.getElementById('matchScore').textContent = matchState.matched;
+      if(matchState.matched === matchData.length) {
+        document.getElementById('matchFb').className = 'feedback-box fb-ok';
+        document.getElementById('matchFb').textContent = '🎉 Amazing! You matched all 8 pairs correctly!';
+        confetti();
+      }
+    } else {
+      leftEl.classList.add('mis'); rightEl.classList.add('mis');
+      setTimeout(() => { leftEl.classList.remove('mis','sel'); rightEl.classList.remove('mis','sel'); }, 700);
+    }
+    matchState.sel = null;
+  }
+}
+
+function resetMatch() { renderMatch(); }
+
+// ============================================================
+//  TRUE / FALSE
+// ============================================================
+let tfScore = 0;
+
+function renderTF() {
+  tfScore = 0;
+  document.getElementById('tfScore').textContent = 0;
+  document.getElementById('tfContainer').innerHTML = tfData.map((t,i) => `
+    <div class="tf-item">
+      <div class="tf-stmt">${i+1}. <em>"${t.stmt}"</em></div>
+      <div class="tf-btns">
+        <button class="tf-t" onclick="answerTF(${i},true,this)">✅ True</button>
+        <button class="tf-f" onclick="answerTF(${i},false,this)">❌ False</button>
+      </div>
+      <div class="tf-exp" id="tf-exp-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function answerTF(i, answer, btn) {
+  const card = btn.closest('.tf-item');
+  card.querySelectorAll('.tf-t, .tf-f').forEach(b => b.classList.add('off'));
+  const correct = tfData[i].correct === answer;
+  if(correct) { tfScore++; document.getElementById('tfScore').textContent = tfScore; confetti(); }
+  const exp = document.getElementById('tf-exp-' + i);
+  exp.textContent = tfData[i].exp;
+  exp.className = `tf-exp ${correct?'show-ok':'show-no'}`;
+}
+
+function resetTF() { renderTF(); }
+
+// ============================================================
+//  CONFETTI
+// ============================================================
+function confetti() {
+  const colors = ['#2563EB','#7C3AED','#DB2777','#059669','#D97706','#06B6D4'];
+  const c = document.getElementById('cfContainer');
+  for(let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'cf-p';
+    p.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};
+    width:${5+Math.random()*8}px;height:${5+Math.random()*8}px;
+    animation-delay:${Math.random()*.5}s;animation-duration:${1.4+Math.random()*.8}s;
+    border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    c.appendChild(p);
+    setTimeout(() => p.remove(), 2500);
+  }
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // nothing needed - sections init on click
+});
+</script>
+</body>
+</html>
